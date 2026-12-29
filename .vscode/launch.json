@@ -1,0 +1,47 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Ejecutar ModuloSeguridad (PostgreSQL 17)",
+            "request": "launch",
+            "mainClass": "ModuloSeguridad",
+            "preLaunchTask": "Compilar ModuloSeguridad",
+            "console": "integratedTerminal",
+            "vmArgs": "-Dfile.encoding=UTF-8",
+            "classPaths": [
+                "out",
+                "lib/*"
+            ],
+            "env": {
+                "DB_ENGINE": "postgres",
+                "DB_HOST": "localhost",
+                "DB_PORT": "5432",
+                "DB_NAME": "seguridad_db",
+                "DB_USER": "postgres",
+                "DB_PASSWORD": ""
+            }
+        },
+        {
+            "type": "java",
+            "name": "Ejecutar ModuloSeguridad (MySQL)",
+            "request": "launch",
+            "mainClass": "ModuloSeguridad",
+            "preLaunchTask": "Compilar ModuloSeguridad",
+            "console": "integratedTerminal",
+            "vmArgs": "-Dfile.encoding=UTF-8",
+            "classPaths": [
+                "out",
+                "lib/*"
+            ],
+            "env": {
+                "DB_ENGINE": "mysql",
+                "DB_HOST": "localhost",
+                "DB_PORT": "3306",
+                "DB_NAME": "seguridad_db",
+                "DB_USER": "root",
+                "DB_PASSWORD": ""
+            }
+        }
+    ]
+}

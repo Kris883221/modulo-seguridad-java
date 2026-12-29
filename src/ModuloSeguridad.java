@@ -22,12 +22,13 @@ public class ModuloSeguridad {
 
     public static void main(String[] args) {
         System.out.println("=== MÓDULO DE SEGURIDAD - INICIO DE SESIÓN ===");
+        String motor = ConexionMySQL.nombreMotor();
         Connection conexion = null;
         try {
             conexion = ConexionMySQL.conectar();
-            System.out.println("[OK] Conexión establecida con MySQL.\n");
+            System.out.println("[OK] Conexión establecida con " + motor + ".\n");
         } catch (SQLException e) {
-            System.err.println("[ERROR] No se pudo conectar a MySQL: " + e.getMessage());
+            System.err.println("[ERROR] No se pudo conectar a " + motor + ": " + e.getMessage());
             System.exit(2);
             return;
         }
