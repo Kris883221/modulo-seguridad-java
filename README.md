@@ -1,12 +1,12 @@
 # Módulo de Seguridad Java (PostgreSQL 17 / MySQL)
 
-Módulo de autenticación por consola en Java 17 con JDBC (`PreparedStatement`), conteo de intentos restantes y bloqueo automático (`System.exit(1)`) tras 5 intentos fallidos consecutivos.
+Módulo de autenticación en Java 25 con interfaz gráfica de escritorio (**Java Swing**) y modo consola (`--cli`) usando JDBC (`PreparedStatement`), conteo de intentos restantes y bloqueo automático (`System.exit(1)`) tras 5 intentos fallidos consecutivos.
 
 ## Requisitos
-- **JDK 17**
+- **JDK 25 LTS**
 - **PostgreSQL 17** (motor por defecto) o **MySQL 8**
 - Driver JDBC en `lib/`:
-  - PostgreSQL: `lib/postgresql-42.7.4.jar`
+  - PostgreSQL: `lib/postgresql-42.7.12.jar`
   - MySQL (opcional): `mysql-connector-j-8.4.0.jar`
 - **Visual Studio Code** con *Extension Pack for Java* (para usar `.vscode/launch.json` y `.vscode/tasks.json`)
 
@@ -37,7 +37,14 @@ Módulo de autenticación por consola en Java 17 con JDBC (`PreparedStatement`),
 1. Abrir la carpeta `modulo-seguridad-java` en VS Code.
 2. Editar `.vscode/launch.json` y colocar tu contraseña en `DB_PASSWORD` (y ajustar `DB_USER`, `DB_HOST`, `DB_PORT` o `DB_NAME` si es necesario).
 3. Para compilar manualmente: **Terminal → Run Build Task...** (`Ctrl+Shift+B`), que ejecuta `Compilar ModuloSeguridad`.
-4. Para ejecutar: abrir la vista **Run and Debug** (`Ctrl+Shift+D`), seleccionar **Ejecutar ModuloSeguridad (PostgreSQL 17)** (o **MySQL**) y presionar `F5`.
+4. Abrir la vista **Run and Debug** (`Ctrl+Shift+D`):
+   - **Interfaz gráfica (Swing)**: seleccionar **ModuloSeguridad (GUI Swing)** y presionar `F5` (o `Ctrl+F5`).
+   - **Modo consola (CLI)**: seleccionar **Ejecutar ModuloSeguridad (PostgreSQL 17)** o **Ejecutar ModuloSeguridad (MySQL)** y presionar `F5`.
+
+### Cómo probar la interfaz gráfica (GUI Swing)
+1. Al iniciar **ModuloSeguridad (GUI Swing)** se abrirá la ventana `LoginFrame` con tema oscuro, mostrando el motor de BD activo (`PostgreSQL` o `MySQL`) y el contador `Intentos restantes: 5 / 5`.
+2. **Prueba de login válido**: ingresa `admin` / `Admin1234!` (u otro usuario de prueba) y haz clic en **Ingresar** (o presiona `Enter`). Verás el panel de **Sesión activa** con tu nombre completo, sin cerrarse de golpe, con opciones para **Cerrar sesión** o **Salir**.
+3. **Prueba de bloqueo por 5 fallos**: ingresa credenciales incorrectas 5 veces consecutivas. En cada fallo disminuirá el contador de intentos restantes; al 5.º fallo el formulario se bloqueará, mostrará el aviso de seguridad y cerrará la aplicación automáticamente (`System.exit(1)`).
 
 ## Compilación y ejecución desde terminal (PowerShell)
 ```powershell
@@ -48,5 +55,8 @@ $env:DB_PORT="5432"
 $env:DB_NAME="seguridad_db"
 $env:DB_USER="postgres"
 $env:DB_PASSWORD="TU_PASSWORD"
+# Lanzar interfaz gráfica (por defecto o con --gui)
 java -Dfile.encoding=UTF-8 -cp "out;lib/*" ModuloSeguridad
+# Lanzar modo consola
+java -Dfile.encoding=UTF-8 -cp "out;lib/*" ModuloSeguridad --cli
 ```

@@ -3,6 +3,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Scanner;
+import javax.swing.SwingUtilities;
 
 public class ModuloSeguridad {
     public static final int MAX_INTENTOS = 5;
@@ -21,6 +22,22 @@ public class ModuloSeguridad {
     }
 
     public static void main(String[] args) {
+        if (args.length == 0 || "--gui".equalsIgnoreCase(args[0])) {
+            SwingUtilities.invokeLater(() -> new LoginFrame().setVisible(true));
+            return;
+        }
+
+        if ("--cli".equalsIgnoreCase(args[0])) {
+            ejecutarModoConsola();
+            return;
+        }
+
+        System.err.println("Argumento no reconocido: " + args[0]);
+        System.err.println("Uso: java ModuloSeguridad [--gui | --cli]");
+        System.exit(1);
+    }
+
+    private static void ejecutarModoConsola() {
         System.out.println("=== MÓDULO DE SEGURIDAD - INICIO DE SESIÓN ===");
         String motor = ConexionMySQL.nombreMotor();
         Connection conexion = null;
